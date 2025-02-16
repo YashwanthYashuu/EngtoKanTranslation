@@ -30,7 +30,7 @@ def car_insurance_validation(policy_no):
     return message
 
 def car_insurance_after_validation(vehicle_no):
-    message = f"the price of car insurance premium is $9249 for your vehicle is {vehicle_no}"
+    message = f"the price of car insurance premium is $9249 for your vehicle is {vehicle_no}.https://car.in"
     return message
 
 def international_travel_insurance():
@@ -38,7 +38,10 @@ def international_travel_insurance():
     return message
 
 def insurance_list():
-    message = "list of available insurance \n1.Car Insurance\n2.Bike Insurance\n3.International Travel Insurance"
+    message = """list of available insurance
+    1.Car Insurance
+    2.Bike Insurance
+    3.International Travel Insurance"""
     return message
 
 functions = [
