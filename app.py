@@ -15,6 +15,7 @@ load_dotenv()
 openai_api_key = os.getenv('OPENAI_API_KEY', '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')
 
 openai = OpenAI(api_key=openai_api_key)
+MODEL = "gpt-4o-mini"
 
 system_message = "You are a helpful assistant for customer in an insurance company please be helpful to customer"
 system_message += "Give short, courteous answers, no more than 1 sentence. "
