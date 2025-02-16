@@ -33,7 +33,7 @@ def car_insurance_after_validation(vehicle_no):
     message = f"the price of car insurance premium is $9249 for your vehicle is {vehicle_no}.https://car.in"
     return message
 
-def international_travel_insurance():
+def international_travel_insurance(mobile_number):
     message = f"price for international travel insurance is $10000"
     return message
 
