@@ -1,64 +1,162 @@
 import gradio as gr
 from huggingface_hub import InferenceClient
-
+from datetime import datetime
+import json
+from dotenv import load_dotenv
+import os
+import openai
 """
 For more information on `huggingface_hub` Inference API support, please check the docs: https://huggingface.co/docs/huggingface_hub/v0.22.2/en/guides/inference
 """
 client = InferenceClient("HuggingFaceH4/zephyr-7b-beta")
 
 
-def respond(
-    message,
-    history: list[tuple[str, str]],
-    system_message,
-    max_tokens,
-    temperature,
-    top_p,
-):
-    messages = [{"role": "system", "content": system_message}]
+load_dotenv()
+openai_api_key = os.getenv('OPENAI_API_KEY')
 
-    for val in history:
-        if val[0]:
-            messages.append({"role": "user", "content": val[0]})
-        if val[1]:
-            messages.append({"role": "assistant", "content": val[1]})
+system_message = "You are a helpful assistant for customer in an insurance company please be helpful to customer"
+system_message += "Give short, courteous answers, no more than 1 sentence. "
+system_message += "Always be accurate. If you don't know the answer, say so.\n\n"
 
-    messages.append({"role": "user", "content": message})
+def bike_insurance(vehicle_number):
+    message = f"thank you for considering bike insurance {vehicle_number}:\nhttps://bike.in"
+    return message
 
-    response = ""
+def car_insurance_validation(policy_no):
+    message = f"Validation done Successfully"
+    return message
 
-    for message in client.chat_completion(
-        messages,
-        max_tokens=max_tokens,
-        stream=True,
-        temperature=temperature,
-        top_p=top_p,
-    ):
-        token = message.choices[0].delta.content
+def car_insurance_after_validation(vehicle_no):
+    message = f"the price of car insurance premium is $9249 for your vehicle is {vehicle_no}"
+    return message
 
-        response += token
-        yield response
+def international_travel_insurance():
+    message = f"price for international travel insurance is $10000"
+    return message
+
+def insurance_list():
+    message = "list of available insurance \n1.Car Insurance\n2.Bike Insurance\n3.International Travel Insurance"
+    return message
+
+functions = [
+    {
+        "name": "bike_insurance",
+        "description": "call this function when customer wants to buy bike insurance",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "vehicle_number": {
+                    "type": "string",
+                    "description": "Vehicle Number"
+                 }
+              },
+            "required": ["vehicle_number"]
+          }
+    },
+    {
+        "name": "car_insurance_validation",
+        "description": "Validation is important for car insurance, call this function for validation",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "movie_name": {
+                    "type": "string",
+                    "description": "Policy No"
+                }
+            },
+            "required": ["policy_no"]
+        }
+    },
+    {
+        "name": "car_insurance_after_validation",
+        "description": "call this function after the validation completed for car insurance",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "mobile_number": {
+                    "type": "string",
+                    "description": "Registered Mobile Number"
+                }
+            },
+            "required": ["policy_no"]
+            }
+    },
+    {
+        "name": "international_travel_insurance",
+        "description": "call this function when customer wants to buy international_travel_insurance",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "mobile_number": {
+                    "type": "string",
+                    "description": "Registered Mobile Number"
+                }
+            },
+            "required": ["mobile_number"]
+            }
+    },
+    {
+        "name": "insurance_list",
+        "description": "List of different forms of insurance available in our insurance company, like car,bike etc...",
+        "parameters": {
+            "type": "object",
+            "properties": {}
+        }
+    }
+]
+
+tools = [{"type":"function","function":i} for i in functions]
 
 
-"""
-For information on how to customize the ChatInterface, peruse the gradio docs: https://www.gradio.app/docs/chatinterface
-"""
-demo = gr.ChatInterface(
-    respond,
-    additional_inputs=[
-        gr.Textbox(value="You are a friendly Chatbot.", label="System message"),
-        gr.Slider(minimum=1, maximum=2048, value=512, step=1, label="Max new tokens"),
-        gr.Slider(minimum=0.1, maximum=4.0, value=0.7, step=0.1, label="Temperature"),
-        gr.Slider(
-            minimum=0.1,
-            maximum=1.0,
-            value=0.95,
-            step=0.05,
-            label="Top-p (nucleus sampling)",
-        ),
-    ],
-)
+def handle_tool_call(response):
+    tooler = response.choices[0].message.tool_calls[0]
+    message = response.choices[0].message
+    function_name = tooler.function.name
+    if function_name == "bike_insurance":
+        arguments = json.loads(tooler.function.arguments)
+        argument = arguments.get('vehicle_number')
+        response = bike_insurance(argument)
+    elif function_name == "car_insurance_validation":
+        arguments = json.loads(tooler.function.arguments)
+        argument = arguments.get('mobile_number')
+        response = car_insurance_validation(argument)
+    elif function_name == "car_insurance_after_validation":
+        arguments = json.loads(tooler.function.arguments)
+        argument = arguments.get('policy_no')
+        response = car_insurance_after_validation(argument)
+    elif function_name == "international_travel_insurance":
+        arguments = json.loads(tooler.function.arguments)
+        argument = arguments.get('mobile_number')
+        response = international_travel_insurance(argument)
+    elif function_name == "insurance_list":
+        response = insurance_list()
+    return {
+        "role": "tool",
+        "content": response,
+        "tool_call_id": tooler.id
+    },message
+
+def chat(message, history):
+    messages = [{"role": "system", "content": system_message}] + history + [{"role": "user", "content": message}]
+    response = openai.chat.completions.create(model=MODEL, messages=messages, tools=tools)
+
+    if response.choices[0].finish_reason=="tool_calls":
+        response, message = handle_tool_call(response)
+        messages.append(message)
+        messages.append(response)
+        response = openai.chat.completions.create(model=MODEL, messages=messages)
+    
+    return response.choices[0].message.content
 
 
+
+# Create Gradio interface
+def create_demo():
+    demo = gr.ChatInterface(fn=chat, type="messages")
+    return demo
+
+
+demo = create_demo()
 if __name__ == "__main__":
     demo.launch()
+
