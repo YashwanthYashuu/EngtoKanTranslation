@@ -34,7 +34,7 @@ def car_insurance_after_validation(vehicle_no):
     return message
 
 def international_travel_insurance(mobile_number):
-    message = f"price for international travel insurance is $10000"
+    message = f"price for international travel insurance is $10000. please complete your payment.https://bike.in"
     return message
 
 def insurance_list():
