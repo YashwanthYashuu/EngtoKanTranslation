@@ -12,7 +12,7 @@ client = InferenceClient("HuggingFaceH4/zephyr-7b-beta")
 
 
 load_dotenv()
-openai_api_key = os.getenv('OPENAI_API_KEY')
+openai_api_key = os.getenv('OPENAI_API_KEY', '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')
 
 openai = OpenAI()
 
