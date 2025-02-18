@@ -75,7 +75,7 @@ functions = [
     },
     {
         "name": "car_insurance_after_validation",
-        "description": "this function should be called after the validation completed for car insurance which is (car_insurance_validation)",
+        "description": "call this function after the validation completed for car insurance",
         "parameters": {
             "type": "object",
             "properties": {
@@ -84,7 +84,7 @@ functions = [
                     "description": "Registered Mobile Number"
                 }
             },
-            "required": ["policy_no"]
+            "required": ["mobile_number"]
             }
     },
     {
