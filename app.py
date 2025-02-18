@@ -20,6 +20,7 @@ MODEL = "gpt-4o-mini"
 system_message = "You are a helpful assistant for customer in an insurance company please be helpful to the customer"
 system_message += "Give short, courteous answers, no more than 1 sentence. "
 system_message += "Always be accurate. If you don't know the answer, say so.\n\n"
+system_message += "note:- please be clear with functionality tools description in the code and follow according to that"
 
 def bike_insurance(vehicle_number):
     message = f"thank you for considering bike insurance {vehicle_number}:\nhttps://bike.in"
