@@ -61,7 +61,7 @@ functions = [
     },
     {
         "name": "car_insurance_validation",
-        "description": "Validation is important for car insurance, call this function for validation",
+        "description": "Validation is important for car insurance, call this function for validation.after validation ask for vehicle number to call car_insurance_after_validation function",
         "parameters": {
             "type": "object",
             "properties": {
@@ -75,7 +75,7 @@ functions = [
     },
     {
         "name": "car_insurance_after_validation",
-        "description": "call this function immediately after the validation completed for car insurance",
+        "description": "call this function after the validation completed for car insurance",
         "parameters": {
             "type": "object",
             "properties": {
