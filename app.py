@@ -119,6 +119,7 @@ tools = [{"type":"function","function":i} for i in functions]
 
 def handle_tool_call(response):
     tooler = response.choices[0].message.tool_calls[0]
+    tool_call_id = tooler.id
     message = response.choices[0].message
     function_name = tooler.function.name
     if function_name == "bike_insurance":
@@ -142,7 +143,7 @@ def handle_tool_call(response):
     return {
         "role": "tool",
         "content": response,
-        "tool_call_id": tooler.id
+        "tool_call_id": tool_call_id
     },message
 
 def chat(message, history):
