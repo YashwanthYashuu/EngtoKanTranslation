@@ -119,6 +119,34 @@ functions = [
 tools = [{"type":"function","function":i} for i in functions]
 
 
+# def handle_tool_call(response):
+#     tooler = response.choices[0].message.tool_calls[0]
+#     tool_call_id = tooler.id
+#     message = response.choices[0].message
+#     function_name = tooler.function.name
+#     if function_name == "bike_insurance":
+#         arguments = json.loads(tooler.function.arguments)
+#         argument = arguments.get('vehicle_number')
+#         response = bike_insurance(argument)
+#     elif function_name == "car_insurance_validation":
+#         arguments = json.loads(tooler.function.arguments)
+#         argument = arguments.get('policy_no')
+#         response = car_insurance_validation(argument)
+#     elif function_name == "car_insurance_after_validation":
+#         arguments = json.loads(tooler.function.arguments)
+#         argument = arguments.get('vehicle_no')
+#         response = car_insurance_after_validation(argument)
+#     elif function_name == "international_travel_insurance":
+#         arguments = json.loads(tooler.function.arguments)
+#         argument = arguments.get('mobile_number')
+#         response = international_travel_insurance(argument)
+#     elif function_name == "insurance_list":
+#         response = insurance_list()
+#     return {
+#         "role": "tool",
+#         "content": response,
+#         "tool_call_id": tool_call_id
+#     },message
 def handle_tool_call(response):
     tooler = response.choices[0].message.tool_calls[0]
     tool_call_id = tooler.id
@@ -127,35 +155,50 @@ def handle_tool_call(response):
     if function_name == "bike_insurance":
         arguments = json.loads(tooler.function.arguments)
         argument = arguments.get('vehicle_number')
-        response = bike_insurance(argument)
+        response_content = bike_insurance(argument)
     elif function_name == "car_insurance_validation":
         arguments = json.loads(tooler.function.arguments)
         argument = arguments.get('policy_no')
-        response = car_insurance_validation(argument)
+        response_content = car_insurance_validation(argument)
     elif function_name == "car_insurance_after_validation":
         arguments = json.loads(tooler.function.arguments)
         argument = arguments.get('vehicle_no')
-        response = car_insurance_after_validation(argument)
+        response_content = car_insurance_after_validation(argument)
     elif function_name == "international_travel_insurance":
         arguments = json.loads(tooler.function.arguments)
         argument = arguments.get('mobile_number')
-        response = international_travel_insurance(argument)
+        response_content = international_travel_insurance()
     elif function_name == "insurance_list":
-        response = insurance_list()
+        response_content = insurance_list()
+    
     return {
         "role": "tool",
-        "content": response,
+        "content": response_content,
         "tool_call_id": tool_call_id
-    },message
+    }, message
     
 def chat(message, history):
     messages = [{"role": "system", "content": system_message}] + history + [{"role": "user", "content": message}]
     response = openai.chat.completions.create(model=MODEL, messages=messages, tools=tools)
 
-    if response.choices[0].finish_reason=="tool_calls":
-        response, message = handle_tool_call(response)
-        messages.append(message)
-        messages.append(response)
+    # if response.choices[0].finish_reason=="tool_calls":
+    #     response, message = handle_tool_call(response)
+    #     messages.append(message)
+    #     messages.append(response)
+    #     response = openai.chat.completions.create(model=MODEL, messages=messages)
+    
+    # return response.choices[0].message.content
+    if response.choices[0].finish_reason == "tool_calls":
+        # Get the assistant message with tool calls
+        assistant_message = response.choices[0].message
+        messages.append(assistant_message)
+        
+        # Process each tool call
+        for tool_call in assistant_message.tool_calls:
+            tool_response, _ = handle_tool_call(response)
+            messages.append(tool_response)
+        
+        # Get final response after tool execution
         response = openai.chat.completions.create(model=MODEL, messages=messages)
     
     return response.choices[0].message.content
