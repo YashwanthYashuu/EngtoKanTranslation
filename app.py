@@ -31,14 +31,15 @@ def car_insurance_validation(policy_no):
         message = f"Validation done. ask for vehicle no"
     else:
         message = f"Validation Failed."
+    print(message)
     return message
 
 def car_insurance_after_validation(vehicle_no):
-    message = f"please buy car insurance the price of a car insurance premium is $9249 for your number is {vehicle_no}.https://car.in"
+    message = f"the price of car insurance premium is $9249 for your vehicle is {vehicle_no}.https://car.in"
     return message
 
-def international_travel_insurance(mobile_number):
-    message = f"price for international travel insurance is $10000. please complete your payment.https://bike.in"
+def international_travel_insurance():
+    message = f"price for international travel insurance is $10000"
     return message
 
 def insurance_list():
@@ -146,7 +147,7 @@ def handle_tool_call(response):
         "content": response,
         "tool_call_id": tool_call_id
     },message
-
+    
 def chat(message, history):
     messages = [{"role": "system", "content": system_message}] + history + [{"role": "user", "content": message}]
     response = openai.chat.completions.create(model=MODEL, messages=messages, tools=tools)
