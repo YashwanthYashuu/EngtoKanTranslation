@@ -26,7 +26,10 @@ def bike_insurance(vehicle_number):
     return message
 
 def car_insurance_validation(policy_no):
-    message = f"Validation done Successfully."
+    if policy_no.startswith('D'):
+        message = f"Validation done. ask for vehicle no"
+    else:
+        message = f"Validation Failed."
     return message
 
 def car_insurance_after_validation(vehicle_no):
@@ -61,13 +64,13 @@ functions = [
     },
     {
         "name": "car_insurance_validation",
-        "description": "when customer wants to buy car insurance Validation is important for car insurance, call this function for validation",
+        "description": "when customer wants to buy car insurance call this function for validation.",
         "parameters": {
             "type": "object",
             "properties": {
-                "movie_name": {
+                "policy_no": {
                     "type": "string",
-                    "description": "Policy No"
+                    "description": "Policy No of a car"
                 }
             },
             "required": ["policy_no"]
@@ -75,13 +78,13 @@ functions = [
     },
     {
         "name": "car_insurance_after_validation",
-        "description": "call this function after the validation completed for car insurance",
+        "description": "after the validation of policy number is completed for car insurance, call this function after getting vehicle number of a car",
         "parameters": {
             "type": "object",
             "properties": {
                 "vehicle_no": {
                     "type": "string",
-                    "description": "Vehicle number"
+                    "description": "Vehicle Number of a car"
                 }
             },
             "required": ["vehicle_no"]
@@ -124,11 +127,11 @@ def handle_tool_call(response):
         response = bike_insurance(argument)
     elif function_name == "car_insurance_validation":
         arguments = json.loads(tooler.function.arguments)
-        argument = arguments.get('mobile_number')
+        argument = arguments.get('policy_no')
         response = car_insurance_validation(argument)
     elif function_name == "car_insurance_after_validation":
         arguments = json.loads(tooler.function.arguments)
-        argument = arguments.get('policy_no')
+        argument = arguments.get('vehicle_no')
         response = car_insurance_after_validation(argument)
     elif function_name == "international_travel_insurance":
         arguments = json.loads(tooler.function.arguments)
