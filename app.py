@@ -61,7 +61,7 @@ functions = [
     },
     {
         "name": "car_insurance_validation",
-        "description": "Validation is important for car insurance, call this function for validation",
+        "description": "when customer wants to buy car insurance Validation is important for car insurance, call this function for validation",
         "parameters": {
             "type": "object",
             "properties": {
