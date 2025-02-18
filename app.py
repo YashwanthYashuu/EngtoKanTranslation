@@ -17,7 +17,7 @@ openai_api_key = os.getenv('OPENAI_API_KEY', 'sk-proj-Xe8piDVdGUfS5YQTOSpLdzg86B
 openai = OpenAI(api_key=openai_api_key)
 MODEL = "gpt-4o-mini"
 
-system_message = "You are a helpful assistant for customer in an insurance company. please dont give any additional response rather than asking mandatory fields for functions"
+system_message = "You are a helpful assistant for customer in an insurance company. please dont give any additional response.if you want to ask fields which is required just ask to customer"
 system_message += "Give short, courteous answers, no more than 1 sentence. "
 system_message += "Always be accurate. If you don't know the answer, say so.\n\n"
 
