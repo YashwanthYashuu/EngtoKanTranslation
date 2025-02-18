@@ -191,17 +191,44 @@ def chat(message, history):
     if response.choices[0].finish_reason == "tool_calls":
         # Get the assistant message with tool calls
         assistant_message = response.choices[0].message
-        messages.append(assistant_message)
+        messages.append({"role": "assistant", "content": assistant_message.content, "tool_calls": assistant_message.tool_calls})
         
-        # Process each tool call
+        # Process each tool call individually
         for tool_call in assistant_message.tool_calls:
-            tool_response, _ = handle_tool_call(response)
-            messages.append(tool_response)
+            function_name = tool_call.function.name
+            tool_call_id = tool_call.id
+            
+            if function_name == "bike_insurance":
+                arguments = json.loads(tool_call.function.arguments)
+                argument = arguments.get('vehicle_number')
+                response_content = bike_insurance(argument)
+            elif function_name == "car_insurance_validation":
+                arguments = json.loads(tool_call.function.arguments)
+                argument = arguments.get('policy_no')
+                response_content = car_insurance_validation(argument)
+            elif function_name == "car_insurance_after_validation":
+                arguments = json.loads(tool_call.function.arguments)
+                argument = arguments.get('vehicle_no')
+                response_content = car_insurance_after_validation(argument)
+            elif function_name == "international_travel_insurance":
+                arguments = json.loads(tool_call.function.arguments)
+                argument = arguments.get('mobile_number', '')
+                response_content = international_travel_insurance()
+            elif function_name == "insurance_list":
+                response_content = insurance_list()
+            
+            # Add the tool response with the correct tool_call_id
+            messages.append({
+                "role": "tool",
+                "content": response_content,
+                "tool_call_id": tool_call_id
+            })
         
         # Get final response after tool execution
         response = openai.chat.completions.create(model=MODEL, messages=messages)
     
     return response.choices[0].message.content
+    
 
 
 
