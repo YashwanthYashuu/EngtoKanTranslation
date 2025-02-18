@@ -30,7 +30,7 @@ def car_insurance_validation(policy_no):
     return message
 
 def car_insurance_after_validation(vehicle_no):
-    message = f"please buy car insurance the price of a car insurance premium is $9249 for your vehicle is {vehicle_no}.https://car.in"
+    message = f"please buy car insurance the price of a car insurance premium is $9249 for your number is {vehicle_no}.https://car.in"
     return message
 
 def international_travel_insurance(mobile_number):
@@ -79,12 +79,12 @@ functions = [
         "parameters": {
             "type": "object",
             "properties": {
-                "mobile_number": {
+                "vehicle_no": {
                     "type": "string",
-                    "description": "Registered Mobile Number"
+                    "description": "Vehicle number"
                 }
             },
-            "required": ["mobile_number"]
+            "required": ["vehicle_no"]
             }
     },
     {
