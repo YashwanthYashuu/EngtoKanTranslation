@@ -75,7 +75,7 @@ functions = [
     },
     {
         "name": "car_insurance_after_validation",
-        "description": "call this function after the validation completed for car insurance",
+        "description": "call this function immediately after the validation completed for car insurance",
         "parameters": {
             "type": "object",
             "properties": {
