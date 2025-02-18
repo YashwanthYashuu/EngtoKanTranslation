@@ -26,7 +26,7 @@ def bike_insurance(vehicle_number):
     return message
 
 def car_insurance_validation(policy_no):
-    message = f"Validation done Successfully"
+    message = f"Validation done Successfully. ask for vehicle number"
     return message
 
 def car_insurance_after_validation(vehicle_no):
