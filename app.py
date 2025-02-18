@@ -17,7 +17,7 @@ openai_api_key = os.getenv('OPENAI_API_KEY', 'sk-proj-Xe8piDVdGUfS5YQTOSpLdzg86B
 openai = OpenAI(api_key=openai_api_key)
 MODEL = "gpt-4o-mini"
 
-system_message = "You are a helpful assistant for customer in an insurance company. please dont give any additional response.if you want to ask fields which is required just ask to customer"
+system_message = "You are a helpful assistant for customer in an insurance company please be helpful to the customer"
 system_message += "Give short, courteous answers, no more than 1 sentence. "
 system_message += "Always be accurate. If you don't know the answer, say so.\n\n"
 
@@ -61,7 +61,7 @@ functions = [
     },
     {
         "name": "car_insurance_validation",
-        "description": "Validation is important for car insurance, call this function for validation.after validation ask for vehicle number to call car_insurance_after_validation function",
+        "description": "Validation is important for car insurance, call this function for validation",
         "parameters": {
             "type": "object",
             "properties": {
@@ -75,7 +75,7 @@ functions = [
     },
     {
         "name": "car_insurance_after_validation",
-        "description": "call this function after the validation completed for car insurance",
+        "description": "this function should be called after the validation completed for car insurance which is (car_insurance_validation)",
         "parameters": {
             "type": "object",
             "properties": {
