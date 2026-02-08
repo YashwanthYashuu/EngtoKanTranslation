@@ -233,7 +233,7 @@ with gr.Blocks(css=custom_css, theme=gr.themes.Soft(primary_hue="purple", second
         ],
         inputs=english_input,
         label="Click any example to try",
-        cache_examples=True # Recommended for performance
+        cache_examples=False # Recommended for performance
         )
     
     # Info Accordion
