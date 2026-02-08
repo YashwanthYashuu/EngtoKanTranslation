@@ -1,5 +1,4 @@
 torch
 tokenizers
-gradio==4.44.0
+gradio
 numpy
-audioop-lts
