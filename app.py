@@ -218,7 +218,7 @@ with gr.Blocks(css=custom_css, theme=gr.themes.Soft(primary_hue="purple", second
     
     # Examples section
     gr.Markdown("### 💡 Try These Examples", elem_classes="example-header")
-    gr.Examples(
+    gr.Column(elem_classes="my-style")(
         examples=[
             ["Good morning, have a nice day!"],
             ["How are you doing today?"],
