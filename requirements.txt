@@ -1,5 +1,5 @@
 torch==2.1.0
 tokenizers
-huggingface_hub
-gradio
+huggingface_hub>=1.0.0
+gradio>=5.7.1
 numpy==1.26.4
