@@ -218,8 +218,8 @@ with gr.Blocks(css=custom_css, theme=gr.themes.Soft(primary_hue="purple", second
     
     # Examples section
     gr.Markdown("### 💡 Try These Examples", elem_classes="example-header")
-    gr.Column(elem_classes="my-style")(
-        examples=[
+    with gr.Column(elem_classes="my-style"):
+        gr.Examples(exampless=[
             ["Good morning, have a nice day!"],
             ["How are you doing today?"],
             ["Thank you for your help."],
@@ -233,8 +233,8 @@ with gr.Blocks(css=custom_css, theme=gr.themes.Soft(primary_hue="purple", second
         ],
         inputs=english_input,
         label="Click any example to try",
-        elem_classes="example-box"
-    )
+        cache_examples=True # Recommended for performance
+        )
     
     # Info Accordion
     with gr.Accordion("📚 Model Information & Usage Tips", open=False):
