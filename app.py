@@ -193,7 +193,7 @@ textarea, input {
     border: 2px solid rgba(102, 126, 234, 0.2) !important;
     border-radius: 15px !important;
     transition: all 0.3s ease !important;
-    background: rgba(255, 255, 255, 0.9) !important;
+    background: rgba(0, 0, 0, 0.9) !important;
 }
 
 textarea:focus, input:focus {
