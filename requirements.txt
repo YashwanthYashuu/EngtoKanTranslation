@@ -1,4 +1,4 @@
 torch
 tokenizers
-gradio
+gradio==4.44.0
 numpy
