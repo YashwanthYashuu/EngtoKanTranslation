@@ -86,108 +86,262 @@ class TranslationService:
 # Initialize service
 service = TranslationService()
 
-# Custom CSS for beautiful UI
+# Custom CSS for ultra-stylish UI
 custom_css = """
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
+* {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Animated gradient background */
 body {
-    font-family: 'Inter', sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 .gradio-container {
-    max-width: 1200px !important;
+    max-width: 1400px !important;
     margin: auto !important;
+    padding: 2rem !important;
 }
 
-/* Header styling */
+/* Glassmorphism header */
 .main-header {
     text-align: center;
-    padding: 2rem 0;
-    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+    padding: 3rem 2rem;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-header h1 {
+    background: linear-gradient(135deg, #fff, #f0f0f0);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    font-size: 3rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -1px;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
 }
 
 .subtitle {
     text-align: center;
-    color: #6b7280;
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-top: 1rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
-/* Card styling */
+/* Enhanced card styling with glassmorphism */
 .card {
-    background: white;
-    border-radius: 20px;
-    padding: 2rem;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
     margin: 1rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    animation: fadeInUp 0.8s ease-out;
+    transition: all 0.3s ease;
 }
 
-/* Button styling */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+}
+
+/* Stylish textbox */
+textarea, input {
+    border: 2px solid rgba(102, 126, 234, 0.2) !important;
+    border-radius: 15px !important;
+    transition: all 0.3s ease !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+
+textarea:focus, input:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 25px rgba(102, 126, 234, 0.3) !important;
+    transform: scale(1.01);
+}
+
+/* Animated gradient buttons */
 .custom-button {
-    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb) !important;
+    background-size: 200% 200% !important;
+    animation: buttonGradient 3s ease infinite !important;
     border: none !important;
     color: white !important;
-    padding: 0.75rem 2rem !important;
-    font-size: 1.1rem !important;
-    border-radius: 12px !important;
+    padding: 1rem 2.5rem !important;
+    font-size: 1.15rem !important;
+    border-radius: 15px !important;
     font-weight: 600 !important;
     transition: all 0.3s ease !important;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3) !important;
+    letter-spacing: 0.5px !important;
+}
+
+@keyframes buttonGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 .custom-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    transform: translateY(-3px) scale(1.02) !important;
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5) !important;
 }
 
-/* Stats box */
+.custom-button:active {
+    transform: translateY(-1px) scale(0.98) !important;
+}
+
+/* Animated stats box */
 .stats-info {
-    background: linear-gradient(135deg, #f093fb, #f5576c);
+    background: linear-gradient(135deg, #f093fb, #f5576c, #ff9966);
+    background-size: 200% 200%;
+    animation: statsGradient 4s ease infinite;
     color: white;
-    padding: 1rem;
-    border-radius: 10px;
-    margin-top: 1rem;
-    font-weight: 500;
+    padding: 1.25rem;
+    border-radius: 15px;
+    margin-top: 1.5rem;
+    font-weight: 600;
     text-align: center;
+    box-shadow: 0 8px 25px rgba(240, 147, 251, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
 }
 
-/* Examples styling */
+@keyframes statsGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Stylish examples */
 .example-box {
-    background: #f9fafb;
-    border-radius: 10px;
-    padding: 1rem;
-    margin: 0.5rem 0;
-}
-
-/* Info section */
-.info-accordion {
-    background: #f3f4f6;
-    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
     padding: 1.5rem;
     margin: 1rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Enhanced accordion */
+.info-accordion {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 1rem 0;
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Character counter styling */
+.char-counter {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 500;
+    color: #667eea;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+/* Markdown headers */
+h3 {
+    color: #667eea !important;
+    font-weight: 700 !important;
+    font-size: 1.5rem !important;
+    margin-bottom: 1rem !important;
+}
+
+/* Footer styling */
+.footer {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-top: 3rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Pulse animation for translate button */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+    background: rgba(102, 126, 234, 0.3);
+    color: inherit;
 }
 """
 
 # Create the UI
 with gr.Blocks(css=custom_css, theme=gr.themes.Soft(primary_hue="purple", secondary_hue="pink")) as demo:
     
-    # Header
-    gr.Markdown(
-        """
-        <div class="main-header">
-            🌐 English to Kannada Translation
-        </div>
-        <div class="subtitle">
-            Powered by Custom Transformer Neural Network | Fast • Accurate • Free
-        </div>
-        """,
-        elem_classes="header-section"
-    )
+    # Header with glassmorphism
+    with gr.Row():
+        with gr.Column():
+            gr.HTML(
+                """
+                <div class="main-header">
+                    <h1>🌐 English to Kannada Translation</h1>
+                    <div class="subtitle">
+                        ✨ Powered by Custom Transformer Neural Network ✨<br>
+                        Fast • Accurate • Free
+                    </div>
+                </div>
+                """
+            )
     
     with gr.Row():
         with gr.Column(scale=1):
@@ -218,8 +372,9 @@ with gr.Blocks(css=custom_css, theme=gr.themes.Soft(primary_hue="purple", second
     
     # Examples section
     gr.Markdown("### 💡 Try These Examples", elem_classes="example-header")
-    with gr.Column(elem_classes="my-style"):
-        gr.Examples(examples=[
+    with gr.Column(elem_classes='my-style'):
+        gr.Examples(
+        examples=[
             ["Good morning, have a nice day!"],
             ["How are you doing today?"],
             ["Thank you for your help."],
@@ -233,7 +388,7 @@ with gr.Blocks(css=custom_css, theme=gr.themes.Soft(primary_hue="purple", second
         ],
         inputs=english_input,
         label="Click any example to try",
-        cache_examples=False # Recommended for performance
+        cache_examples=False
         )
     
     # Info Accordion
@@ -271,11 +426,22 @@ with gr.Blocks(css=custom_css, theme=gr.themes.Soft(primary_hue="purple", second
             elem_classes="info-section"
         )
     
-    # Footer
-    gr.Markdown(
+    # Stylish Footer
+    gr.HTML(
         """
-        ---
-        <div style="text-align: center; color: #6b7280; padding: 2rem;">
+        <div class="footer" style="text-align: center; color: rgba(255, 255, 255, 0.95);">
+            <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem;">
+                🔬 Built with PyTorch & Custom Transformer
+            </p>
+            <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">
+                💻 Deployed on HuggingFace Spaces with Gradio
+            </p>
+            <p style="font-size: 0.9rem; opacity: 0.8;">
+                Made with ❤️ for bridging language barriers
+            </p>
+            <p style="font-size: 0.85rem; margin-top: 1rem; opacity: 0.7;">
+                © 2026 • Translation Model v1.0
+            
             <p style="font-size: 0.95rem;">🔬 Built with PyTorch & Custom Transformer | 💻 Deployed on HuggingFace Spaces</p>
             <p style="font-size: 0.85rem;">Made with ❤️ for bridging language barriers</p>
         </div>
