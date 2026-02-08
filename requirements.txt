@@ -1,4 +1,4 @@
-huggingface_hub==0.25.2
-openai
-python-dotenv
+torch
+tokenizers
 gradio
+numpy
