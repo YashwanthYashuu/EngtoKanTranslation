@@ -140,7 +140,7 @@ If you use this model, please cite:
 
 ```bibtex
 @misc{english-kannada-translation,
-  author = {Your Name},
+  author = {Yashwanth S},
   title = {English to Kannada Machine Translation},
   year = {2026},
   publisher = {HuggingFace},
