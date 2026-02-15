@@ -86,14 +86,12 @@ class TranslationService:
 # Initialize service
 service = TranslationService()
 
-# Custom CSS for ultra-stylish UI
+# Custom CSS for ultra-stylish UI with improved readability
 custom_css = """
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-
 * {
     font-family: 'Poppins', sans-serif;
 }
-
 /* Animated gradient background */
 body {
     background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
@@ -101,19 +99,16 @@ body {
     animation: gradientShift 15s ease infinite;
     min-height: 100vh;
 }
-
 @keyframes gradientShift {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
 }
-
 .gradio-container {
     max-width: 1400px !important;
     margin: auto !important;
     padding: 2rem !important;
 }
-
 /* Glassmorphism header */
 .main-header {
     text-align: center;
@@ -126,7 +121,6 @@ body {
     margin-bottom: 2rem;
     animation: fadeInDown 0.8s ease-out;
 }
-
 @keyframes fadeInDown {
     from {
         opacity: 0;
@@ -137,27 +131,22 @@ body {
         transform: translateY(0);
     }
 }
-
 .main-header h1 {
-    background: linear-gradient(135deg, #fff, #f0f0f0);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #ffffff !important;
     font-size: 3.5rem;
     font-weight: 800;
     margin: 0;
     letter-spacing: -1px;
-    text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
-
 .subtitle {
     text-align: center;
-    color: rgba(255, 255, 255, 0.95);
+    color: #ffffff;
     font-size: 1.3rem;
     font-weight: 400;
     margin-top: 1rem;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
-
 /* Enhanced card styling with glassmorphism */
 .card {
     background: rgba(255, 255, 255, 0.95);
@@ -171,7 +160,6 @@ body {
     animation: fadeInUp 0.8s ease-out;
     transition: all 0.3s ease;
 }
-
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -182,26 +170,25 @@ body {
         transform: translateY(0);
     }
 }
-
 .card:hover {
     transform: translateY(-5px);
     box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
 }
-
-/* Stylish textbox */
+/* Stylish textbox with readable background */
 textarea, input {
-    border: 2px solid rgba(102, 126, 234, 0.2) !important;
+    border: 2px solid rgba(102, 126, 234, 0.3) !important;
     border-radius: 15px !important;
     transition: all 0.3s ease !important;
-    background: rgba(0, 0, 0, 0.9) !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #2d3748 !important;
+    font-size: 1rem !important;
 }
-
 textarea:focus, input:focus {
     border-color: #667eea !important;
     box-shadow: 0 0 25px rgba(102, 126, 234, 0.3) !important;
     transform: scale(1.01);
+    background: rgba(255, 255, 255, 1) !important;
 }
-
 /* Animated gradient buttons */
 .custom-button {
     background: linear-gradient(135deg, #667eea, #764ba2, #f093fb) !important;
@@ -217,22 +204,18 @@ textarea:focus, input:focus {
     box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3) !important;
     letter-spacing: 0.5px !important;
 }
-
 @keyframes buttonGradient {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
 }
-
 .custom-button:hover {
     transform: translateY(-3px) scale(1.02) !important;
     box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5) !important;
 }
-
 .custom-button:active {
     transform: translateY(-1px) scale(0.98) !important;
 }
-
 /* Animated stats box */
 .stats-info {
     background: linear-gradient(135deg, #f093fb, #f5576c, #ff9966);
@@ -246,25 +229,24 @@ textarea:focus, input:focus {
     text-align: center;
     box-shadow: 0 8px 25px rgba(240, 147, 251, 0.4);
     border: 2px solid rgba(255, 255, 255, 0.3);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
-
 @keyframes statsGradient {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
 }
-
 /* Stylish examples */
 .example-box {
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(10px);
     border-radius: 15px;
     padding: 1.5rem;
     margin: 1rem 0;
     border: 1px solid rgba(255, 255, 255, 0.5);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    color: #2d3748;
 }
-
 /* Enhanced accordion */
 .info-accordion {
     background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
@@ -274,10 +256,9 @@ textarea:focus, input:focus {
     border: 1px solid rgba(102, 126, 234, 0.2);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
-
 /* Character counter styling */
 .char-counter {
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
     padding: 0.75rem 1.5rem;
     border-radius: 25px;
@@ -288,7 +269,6 @@ textarea:focus, input:focus {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     border: 1px solid rgba(102, 126, 234, 0.2);
 }
-
 /* Markdown headers */
 h3 {
     color: #667eea !important;
@@ -296,7 +276,15 @@ h3 {
     font-size: 1.5rem !important;
     margin-bottom: 1rem !important;
 }
-
+/* All text inside cards */
+.card, .card * {
+    color: #2d3748 !important;
+}
+/* Labels */
+label {
+    color: #2d3748 !important;
+    font-weight: 600 !important;
+}
 /* Footer styling */
 .footer {
     background: rgba(255, 255, 255, 0.1);
@@ -305,19 +293,17 @@ h3 {
     padding: 2rem;
     margin-top: 3rem;
     border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
 }
-
 /* Pulse animation for translate button */
 @keyframes pulse {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.02); }
 }
-
 /* Smooth scroll */
 html {
     scroll-behavior: smooth;
 }
-
 /* Selection color */
 ::selection {
     background: rgba(102, 126, 234, 0.3);
